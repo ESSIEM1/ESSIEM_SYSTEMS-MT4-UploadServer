@@ -4,20 +4,18 @@ echo "   ESSIEM SYSTEMS - MT4 UPLOAD SERVER"
 echo "================================================"
 
 apt update && apt install -y python3 python3-pip
-pip3 install flask
 
 # Stop existing upload server
 docker stop essiem-upload-mt4 2>/dev/null || true
 docker rm essiem-upload-mt4 2>/dev/null || true
 
-# Run upload server
-docker run -d \
-    --name essiem-upload-mt4 \
-    --restart unless-stopped \
-    -p 8080:8080 \
-    -v /opt/essiem-uploads:/uploads \
-    -v /var/run/docker.sock:/var/run/docker.sock \
-    essiem1/essiem-ea-upload-server:latest
+# Install Flask using apt (not pip) to avoid externally-managed error
+apt install -y python3-flask
+
+# Run upload server directly (no Docker) since we have issues with the image
+cd /opt
+mkdir -p essiem-uploads
+python3 /opt/ESSIEM_SYSTEMS-MT4-UploadServer/ea_upload_server_mt4.py &
 
 sleep 5
 
