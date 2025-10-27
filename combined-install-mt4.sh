@@ -9,7 +9,7 @@ apt update && apt upgrade -y && apt install curl sudo -y
 echo "📦 Installing MT4 Server..."
 curl -s https://raw.githubusercontent.com/ESSIEM1/ESSIEM_SYSTEMS-MT4-Server/main/one-line-install-essiem-mt4.sh | bash
 
-# Wait longer for MT4 to start properly
+# Wait for MT4 to start
 sleep 30
 
 # Install Upload Server
@@ -25,5 +25,5 @@ echo "🌐 MT4 VNC: https://$IP_ADDRESS:6080/vnc.html"
 echo "📤 Upload Server: http://$IP_ADDRESS:8080"
 echo "🔑 VNC Password: essiem123"
 echo ""
-echo "If MT4 shows blue screen, wait 2-3 minutes for installation to complete"
+echo "NOTE: MT4 may take 1-2 minutes to appear after installation"
 echo "ESSIEM SYSTEMS - MT4 Trading Ecosystem Ready 🚀"
